@@ -220,7 +220,7 @@ public class Player : MonoBehaviour
             AnimatorController.SetFloat("Speed", moveSpeed); 
 
             Quaternion toRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, 720 * Time.deltaTime); // Обертаємо персонажа
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, 720 * Time.deltaTime); 
         }
         else
         {
