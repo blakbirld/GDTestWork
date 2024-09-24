@@ -1,5 +1,6 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,8 @@ public class SceneManager : MonoBehaviour
     public List<Enemie> Enemies;
     public GameObject Lose;
     public GameObject Win;
+    [SerializeField] private TextMeshProUGUI waveText;
+
 
     private int currWave = 0;
     [SerializeField] private LevelConfig Config;
@@ -27,13 +30,26 @@ public class SceneManager : MonoBehaviour
 
     public void AddEnemie(Enemie enemie)
     {
-        Enemies.Add(enemie);
+        if (enemie.isActiveAndEnabled && !Enemies.Exists(enemy => enemy.GetInstanceID() == enemie.GetInstanceID()))
+        {
+            Enemies.Add(enemie);
+            Debug.Log("Enemy added to the list.");
+        }
+        else
+        {
+            Debug.Log("Enemy already exists or is not active.");
+        }
+
+        Debug.Log(currWave);
     }
+
+
+
 
     public void RemoveEnemie(Enemie enemie)
     {
         Enemies.Remove(enemie);
-        if(Enemies.Count == 0)
+        if (Enemies.Count == 0)
         {
             SpawnWave();
         }
@@ -55,11 +71,22 @@ public class SceneManager : MonoBehaviour
         var wave = Config.Waves[currWave];
         foreach (var character in wave.Characters)
         {
-            Vector3 pos = new Vector3(Random.Range(-10, 10), 0, Random.Range(-10, 10));
-            Instantiate(character, pos, Quaternion.identity);
+            if (character != null)
+            {
+                Vector3 pos = new Vector3(Random.Range(-10, 10), 0, Random.Range(-10, 10));
+                Instantiate(character, pos, Quaternion.identity);
+            }
+           
         }
         currWave++;
+        UpdateWaveText(); 
 
+
+    }
+    private void UpdateWaveText()
+    {
+        int totalWaves = Config.Waves.Length;
+        waveText.text = $"Wave: {currWave}/{totalWaves}";
     }
 
     public void Reset()

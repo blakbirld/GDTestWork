@@ -1,11 +1,13 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class Enemie : MonoBehaviour
 {
     public float Hp;
+    public float HpSmallEnemy;
     public float Damage;
     public float AtackSpeed;
     public float AttackRange = 2;
@@ -15,14 +17,14 @@ public class Enemie : MonoBehaviour
     public NavMeshAgent Agent;
 
     private float lastAttackTime = 0;
-    private bool isDead = false;
+    public bool isDead = false;
 
-
+    private Player playerScript;
     private void Start()
     {
         SceneManager.Instance.AddEnemie(this);
         Agent.SetDestination(SceneManager.Instance.Player.transform.position);
-
+        playerScript = FindObjectOfType<Player>();
     }
 
     private void Update()
@@ -64,9 +66,40 @@ public class Enemie : MonoBehaviour
 
     private void Die()
     {
-        SceneManager.Instance.RemoveEnemie(this);
+        playerScript.coundDieEnemy = 0;
         isDead = true;
         AnimatorController.SetTrigger("Die");
+        if (gameObject.CompareTag("DoubleEnemy"))
+        {
+            SpawnSmallEnemies();
+
+
+        }
+        SceneManager.Instance.RemoveEnemie(this);
+        playerScript.coundDieEnemy++;
+        playerScript.Hp += playerScript.coundDieEnemy;
+
+    }
+    private void SpawnSmallEnemies()
+    {
+        Vector3 originalPosition = transform.position;
+
+       
+        for (int i = 0; i < 2; i++)
+        {
+            GameObject newEnemy = Instantiate(gameObject, originalPosition + new Vector3(i * 1.5f, 0, 0), Quaternion.identity);
+
+            newEnemy.transform.localScale *= 0.7f;
+
+            Enemie newEnemyScript = newEnemy.GetComponent<Enemie>();
+            newEnemyScript.Hp = HpSmallEnemy / 2;
+            newEnemyScript.Damage = Damage / 2;
+            newEnemyScript.isDead = false;
+
+            newEnemy.tag = "SmallEnemy";
+
+            SceneManager.Instance.AddEnemie(newEnemyScript);
+        }
     }
 
 }
