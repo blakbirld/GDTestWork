@@ -17,6 +17,10 @@ public class Enemie : MonoBehaviour
     private float lastAttackTime = 0;
     private bool isDead = false;
 
+    public void TakeDamage(int value)
+    {
+        Hp -= value;
+    }
 
     private void Start()
     {
@@ -56,12 +60,10 @@ public class Enemie : MonoBehaviour
             Agent.SetDestination(SceneManager.Instance.Player.transform.position);
         }
         AnimatorController.SetFloat("Speed", Agent.speed); 
-        Debug.Log(Agent.speed);
+//        Debug.Log(Agent.speed);
 
     }
-
-
-
+    
     private void Die()
     {
         SceneManager.Instance.RemoveEnemie(this);

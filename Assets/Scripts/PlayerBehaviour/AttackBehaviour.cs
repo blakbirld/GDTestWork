@@ -1,4 +1,5 @@
-﻿using Animation;
+﻿using System.Collections.Generic;
+using Animation;
 using PlayerBehaviour.Configs;
 using UnityEngine;
 
@@ -33,8 +34,8 @@ public class CombatBehaviour : MonoBehaviour
             return;
         }
 
-        _animationEventHandler.BasicAttackHitEvent += TryPerformAttack;
-        _animationEventHandler.DoubleAttackFirstHitEvent += TryPerformSuperAttack;
+        _animationEventHandler.BasicAttackHitEvent += BasicAttackHitHandler;
+        _animationEventHandler.DoubleAttackFirstHitEvent += DoubleAttackHitHandler;
         _animationEventHandler.HitAnimationCompletedEvent += HitAnimationCompletedHandler;
     }
 
@@ -46,8 +47,8 @@ public class CombatBehaviour : MonoBehaviour
             return;
         }
 
-        _animationEventHandler.BasicAttackHitEvent -= TryPerformAttack;
-        _animationEventHandler.DoubleAttackFirstHitEvent -= TryPerformSuperAttack;
+        _animationEventHandler.BasicAttackHitEvent -= BasicAttackHitHandler;
+        _animationEventHandler.DoubleAttackFirstHitEvent -= DoubleAttackHitHandler;
     }
 
     private void Update()
@@ -73,20 +74,21 @@ public class CombatBehaviour : MonoBehaviour
     {
         if(!CanPerformBaseAttack())
             return;
+
+        _isAttackInProgress = true;
     }
 
     private void TryPerformSuperAttack()
     {
         if(!CanPerformDoubleAttack())
             return;
+
+        _isAttackInProgress = true;
     }
 
     private bool CanPerformBaseAttack()
     {
-        if (_isAttackInProgress)
-            return false;
-        
-        throw new System.NotImplementedException();
+        return !_isAttackInProgress;
     }
     
     private bool CanPerformDoubleAttack()
@@ -97,4 +99,43 @@ public class CombatBehaviour : MonoBehaviour
         return _superAttackCooldownTimeLeft > 0;
     }
     
+    private List<Enemie> GetEnemiesInRange(float range)
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, range);
+        var enemies = new List<Enemie>(hits.Length);
+
+        foreach (var hit in hits)
+        {
+            if (hit.TryGetComponent(out Enemie enemy))
+                enemies.Add(enemy);
+        }
+
+        return enemies;
+    }
+    
+    private void BasicAttackHitHandler()
+    {
+        var enemies = GetEnemiesInRange(_config.attackRange);
+        if (enemies.Count == 0)
+            return;
+
+        for (var index = 0; index < enemies.Count; index++)
+        {
+            var enemy = enemies[index];
+            enemy.TakeDamage(_config.attackDamage);
+        }
+    }
+
+    private void DoubleAttackHitHandler()
+    {
+        var enemies = GetEnemiesInRange(_config.superAttackRange);
+        if (enemies.Count == 0)
+            return;
+
+        for (var index = 0; index < enemies.Count; index++)
+        {
+            var enemy = enemies[index];
+            enemy.TakeDamage(_config.superAttackDamage);
+        }
+    }
 }
