@@ -5,8 +5,7 @@ using Random = UnityEngine.Random;
 
 public class SceneManager : MonoBehaviour
 {
-    public event Action EnemyKilledEvent;
-
+    public event Action<string> EnemyKilledEvent;
     public static SceneManager Instance;
 
     public Player Player;
@@ -35,7 +34,7 @@ public class SceneManager : MonoBehaviour
     public void RemoveEnemie(Enemie enemie)
     {
         Enemies.Remove(enemie);
-        EnemyKilledEvent?.Invoke();
+        EnemyKilledEvent?.Invoke(enemie.name);
         
         if(Enemies.Count == 0)
         {

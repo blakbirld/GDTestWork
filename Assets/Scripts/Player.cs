@@ -31,12 +31,7 @@ public class Player : MonoBehaviour
         _attackBehaviour.SetInputService(_playerInputService);
         _movementBehaviour.SetInputService(_playerInputService);
 
-        SceneManager.Instance.EnemyKilledEvent += AddHpOnEnemyKill;
-    }
-
-    private void OnDestroy()
-    {
-        SceneManager.Instance.EnemyKilledEvent -= AddHpOnEnemyKill;
+        SceneManager.Instance.EnemyKilledEvent += _ => AddHpOnEnemyKill();
     }
 
     private void AddHpOnEnemyKill()
