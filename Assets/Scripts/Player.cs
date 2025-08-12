@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [SerializeField] private int _addHpOnEnemyKill = 5;
+
     public float Hp;
     private float lastAttackTime = 0;
     private bool isDead = false;
@@ -28,8 +30,22 @@ public class Player : MonoBehaviour
         
         _attackBehaviour.SetInputService(_playerInputService);
         _movementBehaviour.SetInputService(_playerInputService);
+
+        SceneManager.Instance.EnemyKilledEvent += AddHpOnEnemyKill;
     }
-    
+
+    private void OnDestroy()
+    {
+        SceneManager.Instance.EnemyKilledEvent -= AddHpOnEnemyKill;
+    }
+
+    private void AddHpOnEnemyKill()
+    {
+        ChangeHP(_addHpOnEnemyKill);
+    }
+
+    private void ChangeHP(int value) => Hp += value;
+
     private void Update()
     {
         if (isDead)

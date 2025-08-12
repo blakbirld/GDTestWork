@@ -1,10 +1,12 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
 
 public class SceneManager : MonoBehaviour
 {
+    public event Action EnemyKilledEvent;
+
     public static SceneManager Instance;
 
     public Player Player;
@@ -33,6 +35,8 @@ public class SceneManager : MonoBehaviour
     public void RemoveEnemie(Enemie enemie)
     {
         Enemies.Remove(enemie);
+        EnemyKilledEvent?.Invoke();
+        
         if(Enemies.Count == 0)
         {
             SpawnWave();
@@ -67,5 +71,4 @@ public class SceneManager : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
     
-
 }
