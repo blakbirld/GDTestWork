@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Animation;
+﻿using Animation;
 using PlayerBehaviour.Configs;
 using UI;
 using UnityEngine;
@@ -8,9 +7,9 @@ namespace PlayerBehaviour
 {
     public class AttackBehaviour : MonoBehaviour
     {
-        [SerializeField] private Animator _animator;
-        [SerializeField] private AttackConfig _config;
-        [SerializeField] private LayerMask _enemyLayer;
+        [SerializeField] private Animator animator;
+        [SerializeField] private AttackConfig config;
+        [SerializeField] private LayerMask enemyLayer;
 
         private PlayerAnimationEventHandler _animationEventHandler;
         private IInputService _inputService;
@@ -35,6 +34,8 @@ namespace PlayerBehaviour
         private void Awake()
         {
             _animationEventHandler = GetComponent<PlayerAnimationEventHandler>();
+            config.superAttackCooldown = config.superAttackCooldown;
+            
             SubscribeAnimationEvents();
         }
 
@@ -95,7 +96,7 @@ namespace PlayerBehaviour
             if(!CanPerformBaseAttack())
                 return;
 
-            _animator.SetTrigger(AttackAnimatorTriggerName);
+            animator.SetTrigger(AttackAnimatorTriggerName);
             _isAttackInProgress = true;
         }
 
@@ -104,9 +105,11 @@ namespace PlayerBehaviour
             if(!CanPerformDoubleAttack())
                 return;
 
-            _animator.SetTrigger(SuperAttackAnimatorTriggerName);
+            animator.SetTrigger(SuperAttackAnimatorTriggerName);
             _isAttackInProgress = true;
-            _combatUiController.PlayCooldownAnimation(_config.superAttackCooldown);
+            _combatUiController.PlayCooldownAnimation(config.superAttackCooldown);
+
+            _superAttackCooldownTimeLeft = config.superAttackCooldown;
         }
 
         private bool CanPerformBaseAttack()
@@ -129,9 +132,8 @@ namespace PlayerBehaviour
             var currentPosition = transform.position;
 
             var hits = new Collider[10]; 
-            var enemiesInRangeCount = Physics.OverlapSphereNonAlloc(currentPosition, range, hits, _enemyLayer);
+            var enemiesInRangeCount = Physics.OverlapSphereNonAlloc(currentPosition, range, hits, enemyLayer);
 
-            Debug.Log(enemiesInRangeCount);
             for (var i = 0; i < enemiesInRangeCount; i++)
             {
                 if (!hits[i].TryGetComponent<Enemie>(out var enemy)) continue;
@@ -153,20 +155,20 @@ namespace PlayerBehaviour
 
         private void BasicAttackHitHandler()
         {
-            var closestEnemy = GetNearestEnemyInRange(_config.attackRange);
+            var closestEnemy = GetNearestEnemyInRange(config.attackRange);
             if (closestEnemy == null)
                 return;
 
-            closestEnemy.TakeDamage(_config.attackDamage);
+            closestEnemy.TakeDamage(config.attackDamage);
         }
 
         private void DoubleAttackHitHandler()
         {
-            var closestEnemy = GetNearestEnemyInRange(_config.attackRange);
+            var closestEnemy = GetNearestEnemyInRange(config.attackRange);
             if (closestEnemy == null)
                 return;
 
-            closestEnemy.TakeDamage(_config.superAttackDamage);
+            closestEnemy.TakeDamage(config.superAttackDamage);
         }
     }
 }
