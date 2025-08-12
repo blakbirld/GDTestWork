@@ -1,7 +1,6 @@
-﻿using InputService;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
+public class MovementBehaviour : MonoBehaviour
 {
     [Range(3f, 6f)] [SerializeField] private float _moveSpeed = 5f;
     [SerializeField] private Animator _animatorController;
@@ -9,17 +8,21 @@ public class PlayerMovement : MonoBehaviour
     private IInputService _inputService;
     private Rigidbody _rigidbody;
     private Transform _transform;
-    
+
     private static readonly int SpeedAnimatorParam = Animator.StringToHash("Speed");
+    
+    public void SetInputService(IInputService playerInputService) => _inputService = playerInputService;
 
     private void Awake()
     {
         _transform = gameObject.GetComponent<Transform>();
-        _inputService = new PCInputService();
     }
 
-    private void FixedUpdate()
-    {
+    private void Update()
+    {        
+        if (_inputService == null)
+            return;
+        
         Move();
     }
 
@@ -34,10 +37,11 @@ public class PlayerMovement : MonoBehaviour
 
         var direction = new Vector3(_inputService.MovementDirection.x, 0, _inputService.MovementDirection.y).normalized;
         _transform.position += direction * (_moveSpeed * Time.deltaTime);
-        
+
         if (direction != Vector3.zero)
             _transform.rotation = Quaternion.LookRotation(direction);
-        
+
         _animatorController.SetFloat(SpeedAnimatorParam, _moveSpeed);
     }
 }
+
