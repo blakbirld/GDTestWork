@@ -6,6 +6,8 @@ using Random = UnityEngine.Random;
 public class SceneManager : MonoBehaviour
 {
     public event Action<string> EnemyKilledEvent;
+    public event Action<int> WaveStartedEvent;
+    
     public static SceneManager Instance;
 
     public Player Player;
@@ -26,6 +28,8 @@ public class SceneManager : MonoBehaviour
         SpawnWave();
     }
 
+    public int GetTotalWavesCount => Config.Waves.Length;
+    
     public void AddEnemie(Enemie enemie)
     {
         Enemies.Add(enemie);
@@ -62,7 +66,8 @@ public class SceneManager : MonoBehaviour
             Instantiate(character, pos, Quaternion.identity);
         }
         currWave++;
-
+        
+        WaveStartedEvent?.Invoke(currWave);
     }
 
     public void Reset()
