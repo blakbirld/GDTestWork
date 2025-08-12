@@ -11,7 +11,7 @@ public class MovementBehaviour : MonoBehaviour
 
     private static readonly int SpeedAnimatorParam = Animator.StringToHash("Speed");
     
-    public void SetInputService(IInputService playerInputService) => _inputService = playerInputService;
+    public void Initialize(IInputService playerInputService) => _inputService = playerInputService;
 
     private void Awake()
     {

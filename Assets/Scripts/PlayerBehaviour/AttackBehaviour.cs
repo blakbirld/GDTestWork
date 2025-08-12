@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Animation;
 using PlayerBehaviour.Configs;
+using UI;
 using UnityEngine;
 
 namespace PlayerBehaviour
@@ -20,8 +21,16 @@ namespace PlayerBehaviour
 
         private static readonly int AttackAnimatorTriggerName = Animator.StringToHash("Attack");
         private static readonly int SuperAttackAnimatorTriggerName = Animator.StringToHash("SuperAttack");
+        private CombatUIController _combatUiController;
 
-        public void SetInputService(IInputService playerInputService) => _inputService = playerInputService;
+        public void Initialize(IInputService playerInputService, CombatUIController combatUIController)
+        {
+            _inputService = playerInputService;
+            _combatUiController = combatUIController;
+
+            _combatUiController.AttackButtonClickEvent += TryPerformAttack;
+            _combatUiController.SuperAttackButtonClickEvent += TryPerformSuperAttack;
+        }
 
         private void Awake()
         {
@@ -97,6 +106,7 @@ namespace PlayerBehaviour
 
             _animator.SetTrigger(SuperAttackAnimatorTriggerName);
             _isAttackInProgress = true;
+            _combatUiController.PlayCooldownAnimation(_config.superAttackCooldown);
         }
 
         private bool CanPerformBaseAttack()

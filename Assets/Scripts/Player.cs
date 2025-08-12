@@ -1,11 +1,13 @@
 using InputService;
 using PlayerBehaviour;
+using UI;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
     [SerializeField] private int _addHpOnEnemyKill = 5;
-
+    [SerializeField] private CombatUIController _combatUIController;
+    
     public float Hp;
     private float lastAttackTime = 0;
     private bool isDead = false;
@@ -17,7 +19,6 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        //Should be replaced with DI
         _playerInputService = new PCInputService();
         _attackBehaviour = GetComponent<AttackBehaviour>();
         _movementBehaviour = GetComponent<MovementBehaviour>();
@@ -27,9 +28,10 @@ public class Player : MonoBehaviour
             Debug.LogError("Missing behaviour components");
             return;            
         }
-        
-        _attackBehaviour.SetInputService(_playerInputService);
-        _movementBehaviour.SetInputService(_playerInputService);
+
+        //Should be replaced with DI injections
+        _attackBehaviour.Initialize(_playerInputService, _combatUIController);
+        _movementBehaviour.Initialize(_playerInputService);
 
         SceneManager.Instance.EnemyKilledEvent += _ => AddHpOnEnemyKill();
     }
