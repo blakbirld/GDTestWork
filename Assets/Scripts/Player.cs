@@ -63,5 +63,7 @@ public class Player : MonoBehaviour
         AnimatorController.SetTrigger("Die");
 
         SceneManager.Instance.GameOver();
+        _attackBehaviour.enabled = false;
+        _movementBehaviour.enabled = false;
     }
 }
