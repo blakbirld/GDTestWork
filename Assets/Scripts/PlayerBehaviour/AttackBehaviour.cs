@@ -125,7 +125,10 @@ namespace PlayerBehaviour
             for (var i = 0; i < enemiesInRangeCount; i++)
             {
                 if (!hits[i].TryGetComponent<Enemie>(out var enemy)) continue;
-
+                
+                if (enemy.IsDead)
+                    continue;
+                
                 var dSqrToTarget = (enemy.transform.position - currentPosition).sqrMagnitude;
         
                 if (dSqrToTarget < closestDistanceSqr)
