@@ -7,5 +7,6 @@ namespace Animation
         public void RegularAttackHitHandler() {}
         public void DoubleAttackFirstHitHandler() {}
         public void DoubleAttackSecondHitHandler() {}
+        public void HitAnimationCompletedHandler(){}
     }
 }

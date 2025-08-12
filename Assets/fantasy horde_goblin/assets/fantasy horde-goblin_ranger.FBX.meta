@@ -784,8 +784,22 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.39269406
+      - time: 0.2633059
+        functionName: NewEvent
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.4086758
         functionName: RegularAttackHitHandler
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 1
+        functionName: HitAnimationCompletedHandler
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
@@ -820,6 +834,13 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
+      - time: 0
+        functionName: NewEvent
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.34246573
         functionName: DoubleAttackFirstHitHandler
         data: 
@@ -829,6 +850,13 @@ ModelImporter:
         messageOptions: 0
       - time: 0.55773795
         functionName: DoubleAttackSecondHitHandler
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.98630136
+        functionName: HitAnimationCompletedHandler
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
