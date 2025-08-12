@@ -5,11 +5,12 @@ namespace Animation
 {
     public class PlayerAnimationEventHandler: MonoBehaviour
     {
-        public event Action OnBasicAttackHit;
-        public event Action OnSuperAttackHit;
+        public event Action BasicAttackHitEvent;
+        public event Action DoubleAttackFirstHitEvent;
+        public event Action DoubleAttackSecondHitEvent;
 
-        public void RegularAttackHitHandler() => OnBasicAttackHit?.Invoke();
-        public void DoubleAttackFirstHitHandler() => OnSuperAttackHit?.Invoke();
-        public void DoubleAttackSecondHitHandler() => OnSuperAttackHit?.Invoke();
+        public void RegularAttackHitHandler() => BasicAttackHitEvent?.Invoke();
+        public void DoubleAttackFirstHitHandler() => DoubleAttackFirstHitEvent?.Invoke();
+        public void DoubleAttackSecondHitHandler() => DoubleAttackSecondHitEvent?.Invoke();
     }
 }
